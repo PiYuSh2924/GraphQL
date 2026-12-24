@@ -32,7 +32,9 @@ export const resolvers = {
   Mutation: {
     createProduct: (_, { title, category, price, inStock }) => {
       const newlyCreatedProduct = {
-        id: String(parseInt(products[products.length - 1].id) + 1),
+        id: String(
+          products.reduce((max, p) => Math.max(max, parseInt(p.id, 10) || 0), 0) + 1
+        ),
         title,
         category,
         price,
